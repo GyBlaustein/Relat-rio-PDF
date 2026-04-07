@@ -1,0 +1,418 @@
+/* ==========================================
+   FONTES E VARIÁVEIS PREMIUM
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Paleta Moderna - Azul Royal e Tons de Ardósia */
+  --primary: #2563eb;          /* Azul Principal */
+  --primary-hover: #1d4ed8;    /* Azul Escuro (Hover) */
+  --primary-light: #eff6ff;    /* Azul Super Claro (Fundo e Foco) */
+  
+  --text-dark: #0f172a;        /* Texto Principal (Quase preto) */
+  --text-muted: #64748b;       /* Texto Secundário (Cinza) */
+  
+  --bg-app: #f1f5f9;           /* Fundo da tela */
+  --bg-surface: #ffffff;       /* Fundo dos cartões/folha */
+  
+  --border: #e2e8f0;           /* Bordas suaves */
+  --input-bg: #f8fafc;         /* Fundo dos inputs */
+  
+  --accent: #f59e0b;           /* Laranja/Âmbar para destaques */
+}
+
+/* ==========================================
+   RESET E CONFIGURAÇÕES GERAIS
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-app);
+  /* Fundo com um gradiente super subtil para dar profundidade */
+  background-image: radial-gradient(circle at top right, #ffffff, var(--bg-app));
+  color: var(--text-dark);
+  line-height: 1.5;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   PAINEL DO FORMULÁRIO (SISTEMA)
+   ========================================== */
+.form-container {
+  background: var(--bg-surface);
+  padding: 40px;
+  border-radius: 24px; /* Cantos bem arredondados */
+  /* Sombra difusa e premium */
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08), 
+              0 0 15px rgba(0,0,0,0.02);
+  max-width: 900px;
+  margin: 0 auto 50px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Linha decorativa no topo do painel */
+.form-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #3b82f6, var(--primary), #1e3a8a);
+}
+
+.form-container h1 {
+  text-align: center;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.form-container h3 {
+  color: var(--text-dark);
+  margin: 30px 0 20px 0;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Bolinha decorativa ao lado do h3 */
+.form-container h3::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: var(--primary);
+  border-radius: 50%;
+}
+
+/* ==========================================
+   CAMPOS DE DIGITAÇÃO (INPUTS)
+   ========================================== */
+.campo {
+  margin-bottom: 20px;
+}
+
+.campo label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  background-color: var(--input-bg);
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-dark);
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input::placeholder, textarea::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+input:hover, textarea:hover {
+  border-color: #cbd5e1;
+}
+
+/* Foco Mágico Premium */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: var(--bg-surface);
+  /* Efeito de anel de foco (Focus Ring) super moderno */
+  box-shadow: 0 0 0 4px var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   LAYOUT DAS LINHAS DOS ITENS
+   ========================================== */
+.linha-cabecalho, .linha-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.linha-cabecalho strong {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 800;
+  padding-left: 5px;
+}
+
+.linha-item input {
+  flex: 1;
+}
+
+.linha-cabecalho strong:first-child,
+.linha-item input[type="text"] {
+  flex: 3; /* Descrição com espaço bem generoso */
+}
+
+/* ==========================================
+   BOTÕES COM GRADIENTE
+   ========================================== */
+.botoes {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px dashed var(--border);
+}
+
+button {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px; /* Estilo pílula perfeito */
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  /* Sombra azul do próprio botão */
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -6px rgba(37, 99, 235, 0.6);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4);
+}
+
+/* ==========================================
+   DOCUMENTO FINAL (SIMULAÇÃO FOLHA A4)
+   ========================================== */
+#relatorio {
+  visibility: hidden;
+  position: absolute;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  padding: 20mm 15mm;
+  background: white;
+  border-radius: 8px; /* Cantos levemente redondos só na tela */
+  box-sizing: border-box;
+  /* Sombra pesada para destacar o papel flutuando */
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25), 
+              0 0 0 1px rgba(0,0,0,0.05);
+}
+
+/* Timbre Corporativo (Cabeçalho do Documento) */
+.timbre {
+  text-align: center;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+.timbre h2 {
+  margin: 0 0 8px 0;
+  color: var(--primary);
+  font-size: 30px;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.timbre p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Faixa de Informação (Data e Título) */
+.info-doc {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--primary-light);
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  font-size: 15px;
+  border-left: 5px solid var(--primary);
+}
+
+.info-doc span:first-child {
+  font-weight: 800;
+  color: var(--primary-hover);
+  letter-spacing: 0.5px;
+}
+
+.info-doc span:last-child {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* ==========================================
+   TABELA DO DOCUMENTO PERFEITA
+   ========================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border-radius: 12px; /* Arredondamento da tabela inteira */
+  overflow: hidden;    /* Aplica o arredondamento */
+  box-shadow: 0 0 0 1px var(--border); /* Borda externa super fina */
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+/* Cabeçalho Contínuo sem buracos */
+th {
+  background-color: var(--primary);
+  color: white;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border: none;
+}
+
+td {
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Caixa de Total */
+.total-container {
+  text-align: right;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+  padding: 15px 20px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+}
+
+.total-container span {
+  color: var(--primary);
+  font-size: 24px;
+}
+
+/* Observações */
+.obs-box {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 5px solid var(--accent);
+  padding: 15px 20px;
+  border-radius: 12px;
+  min-height: 80px;
+  margin-bottom: 40px;
+  font-size: 14px;
+  color: #78350f;
+}
+
+.obs-box strong {
+  color: #b45309;
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Área de Assinaturas */
+.assinaturas {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 60px;
+}
+
+.assinatura-linha {
+  width: 40%;
+  text-align: center;
+  border-top: 2px solid var(--text-muted);
+  padding-top: 10px;
+  font-size: 15px;
+  color: var(--text-dark);
+  font-weight: 800;
+}
+
+/* ==========================================
+   MÁGICA DA IMPRESSÃO E PDF
+   ========================================== */
+@media print {
+  @page { margin: 0.5cm; } /* Remove link e data do navegador */
+  
+  body { 
+    background: white; 
+    padding: 0; 
+    margin: 0; 
+  }
+  
+  .form-container { 
+    display: none !important; 
+  }
+  
+  #relatorio {
+    visibility: visible;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 10mm; /* Previne cortes na impressora física */
+    box-shadow: none; 
+    border-radius: 0; /* Remove cantos redondos do papel ao imprimir */
+    min-height: auto;
+  }
+  
+  /* Garante que as cores de fundo saiam na impressão */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Pedido de Compra</title>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Emissão de Pedido de Compra</h1>
+    
+    <div class="campo">
+      <label>Data de Emissão:</label>
+      <input type="date" id="dataEmissao">
+    </div>
+
+    <h3>Itens de Compra (Mínimo 8)</h3>
+    <div class="linha-cabecalho">
+      <strong>Descrição do Produto</strong>
+      <strong>Qtd.</strong>
+      <strong>Valor Unitário (R$)</strong>
+    </div>
+
+    <div id="itens-container">
+      <div class="linha-item"><input type="text" id="desc1" placeholder="Item 1"><input type="number" id="qtd1" placeholder="0"><input type="number" step="0.01" id="val1" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc2" placeholder="Item 2"><input type="number" id="qtd2" placeholder="0"><input type="number" step="0.01" id="val2" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc3" placeholder="Item 3"><input type="number" id="qtd3" placeholder="0"><input type="number" step="0.01" id="val3" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc4" placeholder="Item 4"><input type="number" id="qtd4" placeholder="0"><input type="number" step="0.01" id="val4" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc5" placeholder="Item 5"><input type="number" id="qtd5" placeholder="0"><input type="number" step="0.01" id="val5" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc6" placeholder="Item 6"><input type="number" id="qtd6" placeholder="0"><input type="number" step="0.01" id="val6" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc7" placeholder="Item 7"><input type="number" id="qtd7" placeholder="0"><input type="number" step="0.01" id="val7" placeholder="0.00"></div>
+      <div class="linha-item"><input type="text" id="desc8" placeholder="Item 8"><input type="number" id="qtd8" placeholder="0"><input type="number" step="0.01" id="val8" placeholder="0.00"></div>
+    </div>
+
+    <div class="campo" style="margin-top: 15px;">
+      <label>Observações:</label>
+      <textarea id="obs" rows="3" placeholder="Insira aqui prazos, condições de pagamento, etc."></textarea>
+    </div>
+
+    <div class="botoes">
+      <button onclick="gerar()">1. Pré-visualizar Relatório</button>
+      <button onclick="gerar(true)">2. Gerar PDF</button>
+      <button onclick="gerar(false, true)">3. Imprimir</button>
+    </div>
+  </div>
+
+  <div id="relatorio">
+    <div class="timbre">
+      <h2>TechNova Solutions LTDA</h2>
+      <p>CNPJ: 12.345.678/0001-90 | Av. da Inovação, 100 - São Paulo/SP</p>
+      <p>Telefone: (11) 98765-4321 | email: compras@technova.com.br</p>
+    </div>
+
+    <div class="info-doc">
+      <span>DOCUMENTO: PEDIDO DE COMPRA</span>
+      <span>Data: <span id="r_data">__/__/____</span></span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Descrição</th>
+          <th>Quantidade</th>
+          <th>Valor Unitário</th>
+          <th>Valor Total</th>
+        </tr>
+      </thead>
+      <tbody id="r_tbody">
+        </tbody>
+    </table>
+
+    <div class="total-container">
+      Valor Total do Pedido: <span id="r_totalGeral">R$ 0,00</span>
+    </div>
+
+    <div class="obs-box">
+      <strong>Observações:</strong><br>
+      <span id="r_obs"></span>
+    </div>
+
+    <div class="assinaturas">
+      <div class="assinatura-linha">
+        Assinatura do Solicitante
+      </div>
+      <div class="assinatura-linha">
+        Assinatura do Aprovador
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
